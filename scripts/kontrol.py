@@ -93,7 +93,13 @@ def land(timeout=120):
     deadline = time.time() + timeout
     while time.time() < deadline:
         heartbeat = vehicle.recv_match(type="HEARTBEAT", blocking=True, timeout=2)
-        if heartbeat is not None and not heartbeat.base_mode & dialect.MAV_MODE_FLAG_SAFETY_ARMED:
+        if heartbeat is None:
+            continue
+        # ayni baglantidan yer istasyonunun (MAVProxy) heartbeat'i de gelir ve o hep
+        # "arm degil" der; yalnizca aracin kendi heartbeat'ine bak
+        if heartbeat.get_srcSystem() != vehicle.target_system or heartbeat.type == dialect.MAV_TYPE_GCS:
+            continue
+        if not heartbeat.base_mode & dialect.MAV_MODE_FLAG_SAFETY_ARMED:
             print("Arac indi, motorlar durdu")
             return
     raise RuntimeError("Inis tamamlanamadi")
