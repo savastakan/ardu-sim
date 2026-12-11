@@ -1,0 +1,19 @@
+# downloaded by Kur.bat / Guncelle.bat, not part of the repository
+/python/
+/yedek/
+/*.elf
+/*.exe
+/*.dll
+/build.txt
+/git.txt
+
+# created while the simulation runs
+/logs/
+/terrain/
+/eeprom.bin
+mav.tlog
+mav.tlog.raw
+mav.parm
+/mavproxy
+__pycache__/
+*.pyc
