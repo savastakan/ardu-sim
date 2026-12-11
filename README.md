@@ -81,6 +81,12 @@ Yalnızca denetlemek için: `Guncelle.bat --kontrol`. SITL kanalı ve paket list
 - Kısayol (.lnk) dosyaları klasörle birlikte taşınmaz; masaüstü kısayolunu her bilgisayarda
   `.bat` dosyasına sağ tıklayıp "Gönder > Masaüstü" ile yeniden oluşturun.
 
+## Lisans
+
+Bu depodaki dosyalar [GNU GPL v3](LICENSE) ile lisanslanmıştır. `Kur.bat` ve `Guncelle.bat`
+ile indirilen bileşenler (Python, ArduPilot SITL, MAVProxy ve diğer paketler) kendi
+lisanslarına tabidir.
+
 ## Kaynaklar
 
 - SITL ikilileri: <https://firmware.ardupilot.org/Tools/MissionPlanner/sitl/>
