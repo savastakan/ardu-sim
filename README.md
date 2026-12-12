@@ -1,33 +1,33 @@
 # ardu-sim
 
-Windows'ta ArduCopter SITL + MAVProxy + Python ile drone yazılımı geliştirme ortamı.
-Simülasyonu tek tıkla başlatır; aracı Python'dan (pymavlink, DroneKit, MAVSDK) kontrol etmek
-için denenmiş örnek betikler içerir. Her şey bu klasörün içinde durur: bilgisayara Python ya da
-MAVProxy kurmak gerekmez.
+A drone software development environment for Windows built on ArduCopter SITL, MAVProxy and Python.
+It starts the simulation with one click and includes tested example scripts for controlling the
+vehicle from Python (pymavlink, DroneKit, MAVSDK). Everything lives inside this folder: there is no
+need to install Python or MAVProxy on the computer.
 
-Gereksinim: 64 bit Windows 10/11 ve (kurulum ile güncelleme için) internet.
+Requirements: 64-bit Windows 10/11 and an internet connection (for setup and updates).
 
-## Kurulum
+## Setup
 
-1. Depoyu indirin (`Code > Download ZIP` ya da `git clone`).
-2. `Kur.bat` dosyasına çift tıklayın. Python'u `python` klasörüne indirir, Python paketlerini
-   ve ArduPilot SITL dosyalarını kurar. Yaklaşık 1 GB yer kaplar, birkaç dakika sürer.
+1. Download the repository (`Code > Download ZIP` or `git clone`).
+2. Double-click `Kur.bat`. It downloads Python into the `python` folder and installs the Python
+   packages and the ArduPilot SITL files. This takes about 1 GB of disk space and a few minutes.
 
-Kurulumdan sonra klasör taşınabilirdir: başka bir bilgisayara kopyalanınca yeniden kurmadan çalışır.
+After setup the folder is portable: copied to another computer, it works without being set up again.
 
-## Kullanım
+## Usage
 
-| Dosya | Ne yapar |
+| File | What it does |
 |---|---|
-| `Simulasyonu Baslat.bat` | ArduCopter SITL, MAVProxy komut satırı, Console ve Map pencerelerini açar |
-| `Simulasyonu Baslat - Konsolsuz Haritasiz.bat` | Aynısı, Console ve Map pencereleri olmadan: yalnızca ArduCopter SITL ve MAVProxy komut satırı açılır |
-| `FlightGear Goruntusu.bat` | Çalışan simülasyonu FlightGear'da 3 boyutlu gösterir (FlightGear ayrıca kurulmalıdır) |
-| `Betik Konsolu.bat` | `scripts` klasöründe, `python` komutu bu klasördeki Python olan bir pencere açar |
-| `Guncelle.bat` | SITL dosyalarını ve Python paketlerini denetler, yeni sürümü olanları kurar |
+| `Simulasyonu Baslat.bat` | Starts the simulation: opens ArduCopter SITL, the MAVProxy command prompt, and the Console and Map windows |
+| `Simulasyonu Baslat - Konsolsuz Haritasiz.bat` | The same without the Console and Map windows: only ArduCopter SITL and the MAVProxy command prompt open |
+| `FlightGear Goruntusu.bat` | Shows the running simulation in 3D in FlightGear (FlightGear must be installed separately) |
+| `Betik Konsolu.bat` | Opens a command prompt in the `scripts` folder where `python` is the Python in this folder |
+| `Guncelle.bat` | Checks the SITL files and Python packages and installs any newer versions |
 
-### Aracı Python'dan uçurmak
+### Flying the vehicle from Python
 
-Simülasyonu başlatın, sonra `Betik Konsolu.bat` penceresinde:
+Start the simulation, then in the `Betik Konsolu.bat` window:
 
 ```
 python kontrol.py           (pymavlink)
@@ -35,24 +35,24 @@ python dronekit_ornek.py    (DroneKit)
 python mavsdk_ornek.py      (MAVSDK)
 ```
 
-Kendi betiklerinizi `scripts` klasörüne yazın. `kontrol.py` içindeki `set_mode`, `arm`, `takeoff`,
-`goto`, `land` fonksiyonları başlangıç için yeterlidir.
+Write your own scripts in the `scripts` folder. The `set_mode`, `arm`, `takeoff`, `goto` and `land`
+functions in `kontrol.py` are enough to get started.
 
-| Kütüphane | Bağlantı adresi |
+| Library | Connection address |
 |---|---|
 | pymavlink, DroneKit | `udpin:127.0.0.1:14560` |
 | MAVSDK | `udpin://127.0.0.1:14560` |
 
-Aynı anda yalnızca bir betik çalıştırılabilir (hepsi 14560 portunu kullanır).
+Only one script can run at a time (they all use port 14560).
 
-Kod düzenleyicide (Zed, VS Code vb.) `scripts` klasörünü ya da bu klasörün tamamını açın.
-`pyrightconfig.json` dosyaları Pyright/basedpyright tabanlı dil sunucularını bu klasördeki
-Python'a yönlendirir; böylece `dronekit`, `pymavlink` ve `mavsdk` içe aktarmaları tanınır ve
-otomatik tamamlama çalışır. Betikleri çalıştırmak için yine `Betik Konsolu.bat` kullanın.
+In a code editor (Zed, VS Code, etc.), open either the `scripts` folder or this whole folder. The
+`pyrightconfig.json` files point Pyright/basedpyright-based language servers at the Python in this
+folder, so the `dronekit`, `pymavlink` and `mavsdk` imports are recognised and autocompletion works.
+To run the scripts, still use `Betik Konsolu.bat`.
 
-### MAVProxy komut satırı
+### MAVProxy command prompt
 
-"MAVProxy" başlıklı pencereye yazılır:
+Type into the window titled "MAVProxy":
 
 ```
 mode guided
@@ -61,52 +61,56 @@ takeoff 10
 mode land
 ```
 
-### 3 boyutlu görüntü (FlightGear)
+### 3D view (FlightGear)
 
-İsteğe bağlıdır. [FlightGear](https://www.flightgear.org)'ı kurun ve bir kez açıp veri dosyalarını
-indirmesine izin verin. Sonra simülasyonu başlatıp `FlightGear Goruntusu.bat` dosyasına çift
-tıklayın. Uçuş fiziğini yine ArduCopter SITL hesaplar, FlightGear yalnızca aracı çizer; görüntü
-yavaşlasa da simülasyon ve betikler etkilenmez. İlk açılışta bulunulan bölgenin arazisi internetten
-iner. Araç modeli `flightgear/arducopter` klasöründedir.
+Optional. Install [FlightGear](https://www.flightgear.org), open it once and let it download its
+data files. Then start the simulation and double-click `FlightGear Goruntusu.bat`. ArduCopter SITL
+still computes the flight physics and FlightGear only draws the vehicle, so a slow picture does not
+affect the simulation or the scripts. On first start the terrain of the current area is downloaded
+from the internet. The vehicle model is in the `flightgear/arducopter` folder.
 
-### Yer istasyonu (Mission Planner vb.)
+### Ground station (Mission Planner, etc.)
 
-TCP, `127.0.0.1`, port `5763` ile bağlanın. UDP 14550 aynı bilgisayarda çalışmaz.
+Connect with TCP, `127.0.0.1`, port `5763`. UDP 14550 does not work on the same computer.
 
-## Güncelleme
+## Updating
 
-Simülasyonu ve açık betikleri kapatıp `Guncelle.bat` dosyasına çift tıklayın. Güncelleme sonrası
-sınama başarısız olursa eski sürüme döner; bir önceki sürüm `yedek` klasöründe saklanır.
-Yalnızca denetlemek için: `Guncelle.bat --kontrol`. SITL kanalı ve paket listesi
-`araclar/guncelle.py` dosyasının başındadır.
+Close the simulation and any running scripts, then double-click `Guncelle.bat`. If the check after
+an update fails, it rolls back to the old version; the previous version is kept in the `yedek`
+folder. To check only: `Guncelle.bat --kontrol`. The SITL channel and the package list are at the
+top of `araclar/guncelle.py`.
 
-## Bilinmesi gerekenler
+## Good to know
 
-- İlk çalıştırmada Windows Güvenlik Duvarı izin sorabilir; "İzin ver" deyin.
-- Açılıştan sonraki ilk yarım dakikada arm reddedilebilir; araç konum kestirimini bekliyordur.
-- MAVProxy penceresini kapatınca ArduCopter SITL de durur; ikisini birlikte yeniden başlatın.
-- Harita görüntüleri internetten iner; internet yoksa harita boş görünür.
-- Betikler aracın telemetrisini MAVProxy üzerinden değil, SITL'den doğrudan alır
-  (`--serial1 udpclient:127.0.0.1:14560`). Windows'ta pymavlink UDP çıkış portunu kendisi bağladığı
-  için, MAVProxy'nin `--out` portunu dinleyen bir betiğin komutları araca ulaşmaz.
-- DroneKit 2.9.2 Python 3.10 ve sonrasında açılmaz; kurulum ve güncelleme tek satırlık düzeltmeyi
-  kendisi uygular. DroneKit'i pip ile elle yeniden kurarsanız `Guncelle.bat` çalıştırın.
-- MAVSDK 4.x'in API'si eski MAVSDK-Python'dan (`System().connect()`) farklıdır; `mavsdk_ornek.py`
-  yeni kalıbı gösterir. ArduCopter'da `arm()` öncesinde `modes.set_mode("Guided")` gerekir.
-- Kısayol (.lnk) dosyaları klasörle birlikte taşınmaz; masaüstü kısayolunu her bilgisayarda
-  `.bat` dosyasına sağ tıklayıp "Gönder > Masaüstü" ile yeniden oluşturun.
+- On first run Windows Firewall may ask for permission; choose "Allow".
+- Arming may be refused during the first half minute after start; the vehicle is waiting for its
+  position estimate.
+- Closing the MAVProxy window also stops ArduCopter SITL; restart the two together.
+- Map tiles are downloaded from the internet; without a connection the map is blank.
+- Scripts receive the vehicle's telemetry directly from SITL, not through MAVProxy
+  (`--serial1 udpclient:127.0.0.1:14560`). On Windows pymavlink binds the UDP output port itself,
+  so the commands of a script listening on MAVProxy's `--out` port never reach the vehicle.
+- DroneKit 2.9.2 does not start on Python 3.10 and later; setup and update apply the one-line fix
+  themselves. If you reinstall DroneKit by hand with pip, run `Guncelle.bat`.
+- The MAVSDK 4.x API differs from the older MAVSDK-Python (`System().connect()`); `mavsdk_ornek.py`
+  shows the new pattern. With ArduCopter, `modes.set_mode("Guided")` is needed before `arm()`.
+- Shortcut (.lnk) files do not move with the folder; on each computer recreate the desktop shortcut
+  by right-clicking the `.bat` file and choosing "Send to > Desktop".
+- File names, script comments and the messages printed by the launchers are in Turkish.
 
-## Lisans
+## License
 
-Bu depodaki dosyalar [GNU GPL v3](LICENSE) ile lisanslanmıştır. `Kur.bat` ve `Guncelle.bat`
-ile indirilen bileşenler (Python, ArduPilot SITL, MAVProxy ve diğer paketler) kendi
-lisanslarına tabidir.
+The files in this repository are licensed under the [GNU GPL v3](LICENSE). The components
+downloaded by `Kur.bat` and `Guncelle.bat` (Python, ArduPilot SITL, MAVProxy and the other
+packages) are subject to their own licenses.
 
-## Kaynaklar
+## Sources
 
-- SITL ikilileri: <https://firmware.ardupilot.org/Tools/MissionPlanner/sitl/>
-- `parameters/copter.parm`: ArduPilot deposundaki `Tools/autotest/default_params/copter.parm`
-  dosyası (GPLv3), sonuna betik bağlantısı için `MAV2_*` telemetri hızları eklenmiştir
+- SITL binaries: <https://firmware.ardupilot.org/Tools/MissionPlanner/sitl/>
+- `parameters/copter.parm`: the `Tools/autotest/default_params/copter.parm` file from the ArduPilot
+  repository (GPLv3), with `MAV2_*` telemetry rates appended for the script link
+- `flightgear/arducopter`: the FlightGear vehicle model from `Tools/autotest/aircraft` in the
+  ArduPilot repository (GPLv3)
 - [ArduPilot](https://ardupilot.org), [MAVProxy](https://ardupilot.org/mavproxy/),
   [pymavlink](https://github.com/ArduPilot/pymavlink), [DroneKit-Python](https://github.com/dronekit/dronekit-python),
   [MAVSDK](https://mavsdk.mavlink.io)
