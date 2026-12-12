@@ -14,6 +14,7 @@
 mav.tlog
 mav.tlog.raw
 mav.parm
+mav_*.parm
 /mavproxy
 __pycache__/
 *.pyc

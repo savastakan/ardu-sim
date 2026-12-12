@@ -20,6 +20,7 @@ Kurulumdan sonra klasör taşınabilirdir: başka bir bilgisayara kopyalanınca 
 | Dosya | Ne yapar |
 |---|---|
 | `Simulasyonu Baslat.bat` | ArduCopter SITL, MAVProxy komut satırı, Console ve Map pencerelerini açar |
+| `Simulasyonu Baslat - Konsolsuz Haritasiz.bat` | Aynısı, Console ve Map pencereleri olmadan: yalnızca ArduCopter SITL ve MAVProxy komut satırı açılır |
 | `Betik Konsolu.bat` | `scripts` klasöründe, `python` komutu bu klasördeki Python olan bir pencere açar |
 | `Guncelle.bat` | SITL dosyalarını ve Python paketlerini denetler, yeni sürümü olanları kurar |
 
@@ -42,6 +43,11 @@ Kendi betiklerinizi `scripts` klasörüne yazın. `kontrol.py` içindeki `set_mo
 | MAVSDK | `udpin://127.0.0.1:14560` |
 
 Aynı anda yalnızca bir betik çalıştırılabilir (hepsi 14560 portunu kullanır).
+
+Kod düzenleyicide (Zed, VS Code vb.) `scripts` klasörünü ya da bu klasörün tamamını açın.
+`pyrightconfig.json` dosyaları Pyright/basedpyright tabanlı dil sunucularını bu klasördeki
+Python'a yönlendirir; böylece `dronekit`, `pymavlink` ve `mavsdk` içe aktarmaları tanınır ve
+otomatik tamamlama çalışır. Betikleri çalıştırmak için yine `Betik Konsolu.bat` kullanın.
 
 ### MAVProxy komut satırı
 

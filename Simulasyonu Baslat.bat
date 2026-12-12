@@ -3,7 +3,11 @@ rem Starts the vehicle (ArduCopter SITL) and then the proxy (MAVProxy), each in 
 rem   scripts        -> udpin:127.0.0.1:14560  (direct link from SITL, SERIAL1)
 rem   ground station -> 127.0.0.1:14550        (MAVProxy output)
 rem Portable: everything is resolved relative to this file's folder.
+rem Optional argument "sade": MAVProxy starts without its Console and Map windows
+rem   (used by "Simulasyonu Baslat - Konsolsuz Haritasiz.bat").
 setlocal
+set "MAVPROXY_UI=--console --map"
+if /i "%~1"=="sade" set "MAVPROXY_UI="
 title SITL + MAVProxy baslatici
 cd /d "%~dp0"
 
@@ -40,7 +44,7 @@ if errorlevel 1 goto sitl_failed
 
 echo [2/2] Proxy baslatiliyor: MAVProxy
 rem interactive: type commands (mode guided, arm throttle, takeoff 10 ...) in the MAVProxy window
-start "MAVProxy" cmd /k ""%PYTHON%" "%~dp0python\Scripts\mavproxy.py" --master tcp:127.0.0.1:5760 --out 127.0.0.1:14550 --console --map"
+start "MAVProxy" cmd /k ""%PYTHON%" "%~dp0python\Scripts\mavproxy.py" --master tcp:127.0.0.1:5760 --out 127.0.0.1:14550 %MAVPROXY_UI%"
 goto done
 :proxy_running
 echo [2/2] MAVProxy zaten calisiyor, yeniden baslatilmadi.

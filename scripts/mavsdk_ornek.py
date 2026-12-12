@@ -9,7 +9,8 @@
 
 import asyncio
 import math
-from mavsdk.asyncio import Mavsdk, Configuration, ComponentType
+
+from mavsdk.asyncio import ComponentType, Configuration, Mavsdk
 from mavsdk.asyncio.plugins.action import ActionAsync, ActionError
 from mavsdk.asyncio.plugins.modes import ModesAsync
 from mavsdk.asyncio.plugins.telemetry import TelemetryAsync
