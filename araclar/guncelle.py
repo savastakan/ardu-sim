@@ -35,6 +35,7 @@ PACKAGES = [
     "mavsdk>=4,<5",
     "dronekit",
     "future",
+    "geopy",
     "wxPython",
     "prompt_toolkit",
     "Pillow",
