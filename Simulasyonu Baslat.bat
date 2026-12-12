@@ -2,6 +2,7 @@
 rem Starts the vehicle (ArduCopter SITL) and then the proxy (MAVProxy), each in its own window.
 rem   scripts        -> udpin:127.0.0.1:14560  (direct link from SITL, SERIAL1)
 rem   ground station -> 127.0.0.1:14550        (MAVProxy output)
+rem   3D view        -> 127.0.0.1:5503         (--enable-fgview; open "FlightGear Goruntusu.bat")
 rem Portable: everything is resolved relative to this file's folder.
 rem Optional argument "sade": MAVProxy starts without its Console and Map windows
 rem   (used by "Simulasyonu Baslat - Konsolsuz Haritasiz.bat").
@@ -27,7 +28,7 @@ rem ---- 1) vehicle: ArduCopter SITL ----
 tasklist /fi "imagename eq ArduCopter.exe" 2>nul | find /i "ArduCopter.exe" >nul
 if not errorlevel 1 goto sitl_running
 echo [1/2] Arac baslatiliyor: ArduCopter SITL
-start "ArduCopter SITL" cmd /k ""%~dp0ArduCopter.exe" -w --model + --speedup 1 --defaults parameters/copter.parm -I0 --serial1 udpclient:127.0.0.1:14560"
+start "ArduCopter SITL" cmd /k ""%~dp0ArduCopter.exe" -w --model + --speedup 1 --defaults parameters/copter.parm -I0 --serial1 udpclient:127.0.0.1:14560 --enable-fgview"
 goto sitl_done
 :sitl_running
 echo [1/2] ArduCopter SITL zaten calisiyor, yeniden baslatilmadi.

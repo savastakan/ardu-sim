@@ -21,6 +21,7 @@ Kurulumdan sonra klasör taşınabilirdir: başka bir bilgisayara kopyalanınca 
 |---|---|
 | `Simulasyonu Baslat.bat` | ArduCopter SITL, MAVProxy komut satırı, Console ve Map pencerelerini açar |
 | `Simulasyonu Baslat - Konsolsuz Haritasiz.bat` | Aynısı, Console ve Map pencereleri olmadan: yalnızca ArduCopter SITL ve MAVProxy komut satırı açılır |
+| `FlightGear Goruntusu.bat` | Çalışan simülasyonu FlightGear'da 3 boyutlu gösterir (FlightGear ayrıca kurulmalıdır) |
 | `Betik Konsolu.bat` | `scripts` klasöründe, `python` komutu bu klasördeki Python olan bir pencere açar |
 | `Guncelle.bat` | SITL dosyalarını ve Python paketlerini denetler, yeni sürümü olanları kurar |
 
@@ -59,6 +60,14 @@ arm throttle
 takeoff 10
 mode land
 ```
+
+### 3 boyutlu görüntü (FlightGear)
+
+İsteğe bağlıdır. [FlightGear](https://www.flightgear.org)'ı kurun ve bir kez açıp veri dosyalarını
+indirmesine izin verin. Sonra simülasyonu başlatıp `FlightGear Goruntusu.bat` dosyasına çift
+tıklayın. Uçuş fiziğini yine ArduCopter SITL hesaplar, FlightGear yalnızca aracı çizer; görüntü
+yavaşlasa da simülasyon ve betikler etkilenmez. İlk açılışta bulunulan bölgenin arazisi internetten
+iner. Araç modeli `flightgear/arducopter` klasöründedir.
 
 ### Yer istasyonu (Mission Planner vb.)
 
